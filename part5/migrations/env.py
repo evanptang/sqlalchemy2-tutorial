@@ -24,7 +24,7 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 target_metadata = Model.metadata
 config.set_main_option("sqlalchemy.url", engine.url.render_as_string(
-    hide_password=False))
+    hide_password=False).replace('%', '%%'))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
